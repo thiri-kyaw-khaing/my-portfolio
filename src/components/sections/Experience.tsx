@@ -48,6 +48,16 @@ export default function Experience() {
                     <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                       {item.description}
                     </p>
+                    {item.certificate && (
+                      <a
+                        href={item.certificate}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-primary-300 px-4 py-1.5 text-sm font-semibold text-primary-600 transition-colors hover:bg-primary-50 dark:border-primary-500/30 dark:text-primary-300 dark:hover:bg-primary-500/10"
+                      >
+                        <BadgeCheck size={15} /> View certificate
+                      </a>
+                    )}
                   </div>
                 </Reveal>
               </li>

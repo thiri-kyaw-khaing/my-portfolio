@@ -112,6 +112,75 @@ export type ProjectCaseStudy = {
 
 export const projectCaseStudies: ProjectCaseStudy[] = [
   {
+    slug: "thrivre-v2",
+    projectTitle: "Thrivre V2.0 — Career Services Website Redesign",
+    role: "UX/UI Design Intern",
+    year: "2026",
+    overview:
+      "A redesign of Thrivre's career-services website, built around its main offering, the Get a New Job Package. As the UX/UI Design Intern I handled research, wireframes, UI design, the interactive prototype and the design system, from the requirements meeting through to the Figma prototype.",
+    problem:
+      "Professionals and students shared one message, so neither group could see what was meant for them. Sign-up and package screening also ran manually through LINE and Google Forms, with no clear step-by-step path on the site.",
+    features: [
+      "Professionals-first homepage with the primary call to action on the Get a New Job Package",
+      "Separate Students & Fresh Graduates page",
+      "Package eligibility form with resume upload, replacing the Google Form; the owner reviews each application and replies by email",
+      "Fallback path: applicants who aren't accepted are shown the individual services",
+    ],
+    decisions: [
+      {
+        title: "One main path",
+        detail:
+          "The package has its own nav item, a hero button and a \"Check your eligibility\" button, so the main offering is easy to find from anywhere on the site.",
+      },
+      {
+        title: "Screening before payment",
+        detail:
+          "A short on-site form with resume upload replaces the Google Form. The owner decides who qualifies first, and payment details only appear once an applicant is confirmed.",
+      },
+      {
+        title: "No dead ends",
+        detail:
+          "If the package isn't a fit, the form and the page banner point to individual services, so a visitor who isn't accepted still has a clear next step.",
+      },
+      {
+        title: "Trust before price",
+        detail:
+          "The 5.0 Google rating and university logos sit directly under the hero, so visitors see proof of results before they reach any pricing.",
+      },
+    ],
+    walkthrough: {
+      intro:
+        "Four screens from the Figma prototype, and the reasoning behind each one. Prices and bank details are blurred.",
+      frame: "browser",
+      screens: [
+        {
+          image: "/case-studies/thrivre/01-home.png",
+          alt: "Thrivre homepage hero with two buttons, a Google rating and a row of university logos",
+          caption:
+            "The homepage leads with professionals. Two hero buttons put the Get a New Job Package first, and the Google rating and university logos sit right underneath as proof.",
+        },
+        {
+          image: "/case-studies/thrivre/02-package.png",
+          alt: "Get a New Job Package page hero with a staged payment summary and a Built for professionals section",
+          caption:
+            "A dedicated package page says who it's for and how payment is staged, then asks for one thing: check your eligibility.",
+        },
+        {
+          image: "/case-studies/thrivre/03-eligibility.png",
+          alt: "Check your eligibility modal with name, email and role fields",
+          caption:
+            "The Google Form became a modal on the site. It collects the basics, a resume and consent, and promises a personal reply by email within 24 hours.",
+        },
+        {
+          image: "/case-studies/thrivre/04-payment.png",
+          alt: "Pay by bank transfer step with blurred account details and numbered instructions",
+          caption:
+            "For individual services, step two shows the transfer details and numbered instructions, then collects the payment slip and resume in one place.",
+        },
+      ],
+    },
+  },
+  {
     slug: "doi-tung-dashboard",
     projectTitle: "Doi Tung Training Dashboard — Web UI/UX Design",
     role: "UI/UX Design",
@@ -544,6 +613,26 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "Thrivre V2.0 — Career Services Website Redesign",
+    year: "2026",
+    category: "uiux",
+    description:
+      "Internship project: a redesign of Thrivre's career-services website around its Get a New Job Package. Handled research, wireframes, UI design, the interactive prototype and the design system in Figma, including the eligibility form, the Students page and the service payment flow.",
+    tech: ["Figma", "UX Research", "Wireframing", "Prototyping", "Design System"],
+    links: [
+      {
+        label: "Case Study",
+        href: "/case-study/thrivre-v2",
+        icon: "walkthrough",
+      },
+      {
+        label: "Figma Prototype",
+        href: "https://www.figma.com/proto/HxTSC6TOjY1c5WwdHg0fRK/Thrivre-V_2?node-id=126-14&t=bCsjv2OA700F64JW-1",
+        icon: "design",
+      },
+    ],
+  },
+  {
     title: "Doi Tung Training Dashboard — Web UI/UX Design",
     year: "2025 — Present",
     category: "uiux",
@@ -721,9 +810,20 @@ export type TimelineItem = {
   org: string;
   description: string;
   type: "experience" | "education";
+  /** Optional proof (certificate image) shown as a link on the card. */
+  certificate?: string;
 };
 
 export const timeline: TimelineItem[] = [
+  {
+    period: "Sep — Nov 2026",
+    title: "UX/UI Design Intern",
+    org: "Thrivre",
+    description:
+      "Designed the V2.0 redesign of Thrivre's career-services website — research, wireframes, UI, prototype and design system. Recognised with a Certificate of Internship signed by the Founder & CEO.",
+    type: "experience",
+    certificate: "/certificates/thrivre-internship.jpg",
+  },
   {
     period: "2023 — Present",
     title: "B.Eng. Software Engineering",
