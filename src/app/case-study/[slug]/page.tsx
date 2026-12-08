@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import CaseStudyPreviewCard from "@/components/ui/CaseStudyPreviewCard";
 import Reveal from "@/components/ui/Reveal";
 import ScreenWalkthrough from "@/components/ui/ScreenWalkthrough";
+import StackedWalkthrough from "@/components/ui/StackedWalkthrough";
 import { projectCaseStudies, projects } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -144,7 +145,11 @@ export default async function CaseStudyPage({
                 {study.walkthrough.intro}
               </p>
             </Reveal>
-            <ScreenWalkthrough frame={study.walkthrough.frame} screens={study.walkthrough.screens} />
+            {study.walkthrough.layout === "stacked" ? (
+              <StackedWalkthrough screens={study.walkthrough.screens} />
+            ) : (
+              <ScreenWalkthrough frame={study.walkthrough.frame} screens={study.walkthrough.screens} />
+            )}
           </section>
         )}
 

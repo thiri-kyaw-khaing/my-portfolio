@@ -10,6 +10,13 @@ export const siteConfig = {
     "Hi, I'm Thiri Kyaw Khaing. I build digital experiences that are both visually engaging and strategically designed. As a Software Engineering student specializing in Frontend Development, UI/UX Design, and Business Analysis, I combine technical expertise with user-centered thinking to create scalable and impactful solutions.",
 };
 
+export const languages = [
+  { name: "Burmese", level: "Native" },
+  { name: "English", level: "Full professional" },
+  { name: "Chinese", level: "HSK Level 3 completed" },
+  { name: "Thai", level: "Basic" },
+];
+
 export type SkillGroup = {
   title: string;
   accent: string;
@@ -85,6 +92,13 @@ export type CaseStudyScreen = {
   image: string;
   alt: string;
   caption: string;
+  /** Intrinsic size in px. Only the stacked layout reads these. */
+  width?: number;
+  height?: number;
+  /** Heading above the screen (stacked layout). */
+  label?: string;
+  /** "popup" screens show at natural size beside their caption instead of in a browser frame (stacked layout). */
+  kind?: "page" | "popup";
 };
 
 export type CaseStudyDecision = {
@@ -106,6 +120,8 @@ export type ProjectCaseStudy = {
   walkthrough?: {
     intro: string;
     frame: "mobile" | "browser";
+    /** "grid" (default) is a row of small tiles; "stacked" is one large screen per row. */
+    layout?: "grid" | "stacked";
     screens: CaseStudyScreen[];
   };
 };
@@ -150,32 +166,59 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     ],
     walkthrough: {
       intro:
-        "Four screens from the Figma prototype, and the reasoning behind each one. Prices and bank details are blurred.",
+        "Five screens from the Figma prototype at full desktop size. Use \"View full page\" to see any page from top to bottom. Prices and bank details are blurred.",
       frame: "browser",
+      layout: "stacked",
       screens: [
         {
-          image: "/case-studies/thrivre/01-home.png",
-          alt: "Thrivre homepage hero with two buttons, a Google rating and a row of university logos",
+          image: "/case-studies/thrivre/01-home.webp",
+          alt: "Thrivre homepage with a hero, university logos, the Get a New Job Package, individual services, reviews and FAQs",
           caption:
-            "The homepage leads with professionals. Two hero buttons put the Get a New Job Package first, and the Google rating and university logos sit right underneath as proof.",
+            "The homepage leads with professionals. Two hero buttons put the Get a New Job Package first, and the Google rating and university logos sit right underneath as proof. Further down, the package comes first and the individual services follow, with results, reviews and FAQs closing the page.",
+          width: 1440,
+          height: 9214,
+          label: "Home",
+          kind: "page",
         },
         {
-          image: "/case-studies/thrivre/02-package.png",
-          alt: "Get a New Job Package page hero with a staged payment summary and a Built for professionals section",
+          image: "/case-studies/thrivre/02-package.webp",
+          alt: "Get a New Job Package page with who it is for, what is included, six steps, staged payment and FAQs",
           caption:
-            "A dedicated package page says who it's for and how payment is staged, then asks for one thing: check your eligibility.",
+            "A dedicated package page says who it's for and who it isn't, what's included, how it works in six steps and how payment is staged, then asks for one thing: check your eligibility.",
+          width: 1440,
+          height: 8477,
+          label: "Get a New Job Package",
+          kind: "page",
         },
         {
-          image: "/case-studies/thrivre/03-eligibility.png",
-          alt: "Check your eligibility modal with name, email and role fields",
+          image: "/case-studies/thrivre/03-students.webp",
+          alt: "Students and fresh graduates page with a student benefit, a four-stage career journey and a services table",
           caption:
-            "The Google Form became a modal on the site. It collects the basics, a resume and consent, and promises a personal reply by email within 24 hours.",
+            "A separate page for students and fresh graduates. It opens with the student benefit, lays out a four-stage journey (explore, prepare, practice, apply) and groups services by where the student is. The package stays visible, but only after a careful review.",
+          width: 1440,
+          height: 4703,
+          label: "Students & Fresh Graduates",
+          kind: "page",
         },
         {
-          image: "/case-studies/thrivre/04-payment.png",
-          alt: "Pay by bank transfer step with blurred account details and numbered instructions",
+          image: "/case-studies/thrivre/04-eligibility.png",
+          alt: "Check your eligibility pop-up with name, email, role, salary, reason and resume upload fields",
           caption:
-            "For individual services, step two shows the transfer details and numbered instructions, then collects the payment slip and resume in one place.",
+            "The Google Form became a pop-up on the site. It collects the basics, a resume and consent, and promises a personal reply by email within 24 hours.",
+          width: 696,
+          height: 1349,
+          label: "Eligibility form",
+          kind: "popup",
+        },
+        {
+          image: "/case-studies/thrivre/05-payment.png",
+          alt: "Pay by bank transfer pop-up with blurred account details, numbered instructions and upload fields",
+          caption:
+            "For individual services, step two shows the transfer details and numbered instructions, then collects the payment slip and resume in one place. Students also upload an ID or transcript to get their discount.",
+          width: 600,
+          height: 1572,
+          label: "Payment step",
+          kind: "popup",
         },
       ],
     },
@@ -221,34 +264,59 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     walkthrough: {
       intro: "Six screens from the live app, each shaped around what that role actually needs to do.",
       frame: "browser",
+      layout: "stacked",
       screens: [
         {
           image: "/case-studies/doi-tung/01-role-select.png",
+          width: 1151,
+          height: 778,
+          label: "Role selection",
+          kind: "page",
           alt: "Role selection landing screen offering Manager or Staff entry points",
           caption: "Splits the app by role right away — Manager or Staff — instead of one generic login.",
         },
         {
           image: "/case-studies/doi-tung/02-manager-dashboard.png",
+          width: 1151,
+          height: 1199,
+          label: "Manager dashboard",
+          kind: "page",
           alt: "Manager dashboard with department KPI cards and an embedded training calendar",
           caption: "Manager view leads with department KPIs, then a calendar for what's scheduled next.",
         },
         {
           image: "/case-studies/doi-tung/03-register-staff.png",
+          width: 672,
+          height: 743,
+          label: "Register staff",
+          kind: "popup",
           alt: "Register staff checklist showing staff list with an already-registered badge",
           caption: "Registration list flags who's already signed up, so no one gets double-booked.",
         },
         {
           image: "/case-studies/doi-tung/04-admin-dashboard.png",
+          width: 1151,
+          height: 1002,
+          label: "Admin dashboard",
+          kind: "page",
           alt: "Admin dashboard with training hours and participation rate trend charts",
           caption: "Admin gets trend charts instead of a calendar — built for spotting patterns, not single days.",
         },
         {
           image: "/case-studies/doi-tung/05-notifications.png",
+          width: 1271,
+          height: 965,
+          label: "Notifications",
+          kind: "page",
           alt: "Notifications feed listing training reminders and updates with unread items highlighted",
           caption: "One feed for every training update, with unread items highlighted in green.",
         },
         {
           image: "/case-studies/doi-tung/06-ojt-records.png",
+          width: 1337,
+          height: 1139,
+          label: "OJT records",
+          kind: "page",
           alt: "OJT records table showing attendance status per course",
           caption: "A single table for attendance status — Attended, Register, Absent — per course.",
         },
@@ -290,27 +358,44 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     walkthrough: {
       intro: "Four screens from the live app, and the reasoning behind each one.",
       frame: "browser",
+      layout: "stacked",
       screens: [
         {
           image: "/case-studies/ratewise/01-home.png",
+          width: 1280,
+          height: 1025,
+          label: "Home",
+          kind: "page",
           alt: "RateWise home screen with search, filters, stat cards, and top-rated professors and courses",
           caption:
             "Search and filters sit above three at-a-glance stats, with top-rated professors and popular courses surfaced immediately below.",
         },
         {
           image: "/case-studies/ratewise/02-courses.png",
+          width: 1280,
+          height: 1180,
+          label: "Courses",
+          kind: "page",
           alt: "RateWise course listing grid with ratings, review counts, and credit badges",
           caption:
             "Course cards lead with the rating and review count before the description, so students can compare at a glance.",
         },
         {
           image: "/case-studies/ratewise/03-professors.png",
+          width: 1280,
+          height: 1180,
+          label: "Professors",
+          kind: "page",
           alt: "RateWise professor listing grid with photo, department, email, and rating",
           caption:
             "Professor cards pair a photo with department, contact, and rating — enough to judge fit before opening a profile.",
         },
         {
           image: "/case-studies/ratewise/04-my-reviews.png",
+          width: 1280,
+          height: 1180,
+          label: "My reviews",
+          kind: "page",
           alt: "RateWise My Reviews screen with tabs for All Review, Courses, and Professors",
           caption:
             "A tabbed view separates a student's own course and professor reviews, so managing past feedback doesn't mean scrolling through everyone else's.",
@@ -353,21 +438,34 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     walkthrough: {
       intro: "Three screens from the live app, and the reasoning behind each one.",
       frame: "browser",
+      layout: "stacked",
       screens: [
         {
           image: "/case-studies/mfu-election/01-sign-in.png",
+          width: 1440,
+          height: 1024,
+          label: "Sign in",
+          kind: "page",
           alt: "Voting app sign-in screen with email and password fields",
           caption:
             "Sign-in is deliberately plain — one form, no distractions — since the only job of this screen is to confirm a student is who they say they are before anything else happens.",
         },
         {
           image: "/case-studies/mfu-election/02-candidates.png",
+          width: 1440,
+          height: 1024,
+          label: "Candidates",
+          kind: "page",
           alt: "Candidate browsing screen with position tabs and a Vote button on each candidate card",
           caption:
             "Positions are tabbed across the top and every candidate gets the same card layout with a clear Vote button, so comparing candidates within a position stays consistent race to race.",
         },
         {
           image: "/case-studies/mfu-election/03-results.png",
+          width: 1440,
+          height: 1024,
+          label: "Results",
+          kind: "page",
           alt: "Election results screen with a horizontal bar chart of vote percentages per candidate",
           caption:
             "Results reuse the same position tabs as voting, then switch to horizontal bars ranked by percentage — a format built for a quick, transparent read once polls close.",
@@ -378,10 +476,10 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
   {
     slug: "finfocus",
     projectTitle: "FinFocus — Mobile Finance Management App",
-    role: "Mobile UI/UX",
+    role: "Mobile UI/UX & Flutter Frontend",
     year: "2025",
     overview:
-      "A mobile finance management app concept focused on quick expense logging and reviewing spend against a monthly goal.",
+      "A mobile finance management app focused on quick expense logging and reviewing spend against a monthly goal. I designed it in Figma and built the Flutter frontend.",
     problem:
       "Personal finance apps often lose users at the logging step — if adding an expense takes too long, people stop doing it within a week. FinFocus needed an entry flow fast enough to survive daily use, plus two lenses for reviewing where money actually went: by category and by time.",
     features: [
@@ -697,8 +795,8 @@ export const projects: Project[] = [
     year: "2025",
     category: "uiux",
     description:
-      "A modern finance management mobile app design focused on expense tracking and financial organization. Created low- and high-fidelity wireframes for dashboard, transaction history, and budget management flows, and built interactive, responsive prototypes in Figma with an emphasis on accessibility and clean visual hierarchy.",
-    tech: ["Figma", "Mobile UI/UX", "Wireframing", "Prototyping"],
+      "A mobile finance management app focused on expense tracking and financial organization. Designed it in Figma and built the Flutter frontend. Created low- and high-fidelity wireframes for dashboard, transaction history, and budget management flows, and built interactive, responsive prototypes in Figma with an emphasis on accessibility and clean visual hierarchy.",
+    tech: ["Figma", "Flutter", "Mobile UI/UX", "Wireframing", "Prototyping"],
     links: [
       {
         label: "Case Study",
@@ -809,7 +907,9 @@ export type TimelineItem = {
   title: string;
   org: string;
   description: string;
-  type: "experience" | "education";
+  type: "experience" | "education" | "achievement";
+  tags?: string[];
+  photos?: { src: string; alt: string }[];
   /** Optional proof (certificate image) shown as a link on the card. */
   certificate?: string;
 };
@@ -825,28 +925,23 @@ export const timeline: TimelineItem[] = [
     certificate: "/certificates/thrivre-internship.jpg",
   },
   {
-    period: "2023 — Present",
-    title: "B.Eng. Software Engineering",
+    period: "2 Aug 2026",
+    title: "First Prize — SE Code Connect Workshop",
     org: "Mae Fah Luang University",
     description:
-      "Specializing in Frontend Development, UI/UX Design, and Business Analysis. Coursework in software architecture, HCI, and agile project management.",
-    type: "education",
-  },
-  {
-    period: "2025",
-    title: "Frontend Developer — Student Projects",
-    org: "University & Freelance",
-    description:
-      "Built responsive web apps with React, Next.js, and Tailwind CSS. Translated Figma designs into pixel-perfect, accessible interfaces.",
-    type: "experience",
-  },
-  {
-    period: "2024",
-    title: "UI/UX Designer — Design Sprints",
-    org: "Hackathons & Coursework",
-    description:
-      "Led wireframing and prototyping for mobile and web products in Figma. Ran usability tests and iterated designs based on user feedback.",
-    type: "experience",
+      "Our team won first prize, solving real problems under time pressure and applying several testing techniques to a live build to catch bugs before they grew.",
+    type: "achievement",
+    tags: ["Playwright", "Postman", "Next.js", "Go (Gin)"],
+    photos: [
+      {
+        src: "/achievements/se-code-connect-award.jpg",
+        alt: "Thiri and teammates receiving the first prize envelope",
+      },
+      {
+        src: "/achievements/se-code-connect-prize.jpg",
+        alt: "Thiri holding the first prize envelope",
+      },
+    ],
   },
   {
     period: "2024",
@@ -855,6 +950,14 @@ export const timeline: TimelineItem[] = [
     description:
       "Elicited requirements from stakeholders, wrote user stories, and modeled processes to align development teams in Agile/Scrum settings using Jira.",
     type: "experience",
+  },
+  {
+    period: "2023 — Present",
+    title: "B.Eng. Software Engineering",
+    org: "Mae Fah Luang University",
+    description:
+      "Specializing in Frontend Development, UI/UX Design, and Business Analysis. Coursework in software architecture, HCI, and agile project management.",
+    type: "education",
   },
 ];
 
@@ -868,6 +971,15 @@ export type Certification = {
 };
 
 export const certifications: Certification[] = [
+  {
+    title: "Get Started with Jira",
+    issuer: "Coursera",
+    year: "2026",
+    description:
+      "Hands-on guided project in Jira: creating an Agile project, setting up a Kanban board with epics, tasks and work-in-progress limits, and managing the workflow and roadmap. For my Business Analyst work, this means breaking requirements into trackable items, helping teams prioritise, and giving stakeholders a clear view of progress.",
+    image: "/certificates/coursera-jira.jpg",
+    verifyUrl: "https://coursera.org/verify/4T1ZTCBC29D3",
+  },
   {
     title: "Business Analysis & Process Management",
     issuer: "Coursera",

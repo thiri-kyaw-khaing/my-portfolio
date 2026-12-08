@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Award, BadgeCheck, Briefcase, GraduationCap } from "lucide-react";
+import { Award, BadgeCheck, Briefcase, GraduationCap, Trophy } from "lucide-react";
 import { certifications, timeline } from "@/lib/data";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -22,7 +22,8 @@ export default function Experience() {
 
         <ol className="flex flex-col gap-12">
           {timeline.map((item, i) => {
-            const Icon = item.type === "education" ? GraduationCap : Briefcase;
+            const Icon =
+              item.type === "education" ? GraduationCap : item.type === "achievement" ? Trophy : Briefcase;
             const isLeft = i % 2 === 0;
             return (
               <li key={item.title} className="relative">
@@ -48,6 +49,41 @@ export default function Experience() {
                     <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                       {item.description}
                     </p>
+                    {item.tags && (
+                      <ul className={`mt-4 flex flex-wrap gap-2 ${isLeft ? "sm:justify-end" : ""}`}>
+                        {item.tags.map((tag) => (
+                          <li
+                            key={tag}
+                            className="rounded-full border border-primary-200 bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-600 dark:border-primary-500/25 dark:bg-primary-500/10 dark:text-primary-300"
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {item.photos && (
+                      <div className="mt-4 grid grid-cols-3 gap-2">
+                        {item.photos.map((photo, p) => (
+                          <a
+                            key={photo.src}
+                            href={photo.src}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`relative block overflow-hidden rounded-2xl ${
+                              p === 0 ? "col-span-2 aspect-[4/3]" : "h-full"
+                            }`}
+                          >
+                            <Image
+                              src={photo.src}
+                              alt={photo.alt}
+                              fill
+                              sizes="(min-width: 640px) 18rem, 66vw"
+                              className="object-cover transition-transform duration-500 hover:scale-105"
+                            />
+                          </a>
+                        ))}
+                      </div>
+                    )}
                     {item.certificate && (
                       <a
                         href={item.certificate}
@@ -77,16 +113,16 @@ export default function Experience() {
           </h3>
         </Reveal>
 
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
           {certifications.map((cert, i) => (
             <Reveal key={cert.title} delay={0.1 * i} className="h-full">
               <article className="glow-hover group flex h-full flex-col overflow-hidden rounded-3xl border border-primary-100 bg-white/80 backdrop-blur transition-transform duration-300 hover:-translate-y-2 dark:border-primary-500/15 dark:bg-white/[0.04]">
-                <div className="relative h-48 overflow-hidden bg-primary-50 dark:bg-primary-500/10">
+                <div className="relative aspect-[4/3] overflow-hidden bg-primary-50 dark:bg-primary-500/10">
                   <Image
                     src={cert.image}
                     alt={`${cert.title} certificate issued by ${cert.issuer}`}
                     fill
-                    sizes="(min-width: 1280px) 24rem, (min-width: 768px) 34rem, 100vw"
+                    sizes="(min-width: 768px) 28rem, 100vw"
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute top-4 left-4 rounded-full bg-gradient-to-r from-primary-500 to-orange-400 px-3.5 py-1 text-xs font-bold text-white shadow-md shadow-primary-500/25">

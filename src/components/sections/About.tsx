@@ -1,6 +1,7 @@
 import { Lightbulb, Target, Users } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { languages } from "@/lib/data";
 
 const strengths = [
   {
@@ -49,6 +50,19 @@ export default function About() {
               stakeholder conversations and wireframes to production code — and to build products that
               make technology feel effortless for the people who use it.
             </p>
+            <h3 className="font-heading mt-8 mb-4 text-xl font-bold text-primary-600 dark:text-primary-300">
+              Languages
+            </h3>
+            <ul className="flex flex-wrap gap-2">
+              {languages.map((language) => (
+                <li
+                  key={language.name}
+                  className="rounded-full border border-primary-200 bg-primary-50 px-3.5 py-1.5 text-sm text-neutral-700 dark:border-primary-500/25 dark:bg-primary-500/10 dark:text-neutral-200"
+                >
+                  <span className="font-semibold">{language.name}</span> · {language.level}
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
 
