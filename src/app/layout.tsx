@@ -13,11 +13,12 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  title: "Thiri Kyaw Khaing — Web Developer, UI/UX Designer & Software Engineer",
+  title: "Thiri Kyaw Khaing — Business Analyst, UI/UX Designer & Software Engineer",
   description:
     "Portfolio of Thiri Kyaw Khaing, a Software Engineering student specializing in Web Development (Next.js, React, TypeScript), UI/UX Design (Figma), and full-stack Software Engineering.",
   keywords: [
     "Thiri Kyaw Khaing",
+    "Business Analyst",
     "Web Developer",
     "UI/UX Designer",
     "Software Engineer",
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Thiri Kyaw Khaing — Portfolio",
     description:
-      "Web Developer, UI/UX Designer, and Software Engineer building digital experiences that are visually engaging and strategically designed.",
+      "Business Analyst, UI/UX Designer, and Software Engineer building digital experiences that are visually engaging and strategically designed.",
     type: "website",
   },
 };

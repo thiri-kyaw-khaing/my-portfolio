@@ -1,11 +1,11 @@
 export const siteConfig = {
   name: "Thiri Kyaw Khaing",
-  role: "Web Developer | UI/UX Designer | Software Engineer",
+  role: "Business Analyst | UI/UX Designer | Software Engineer",
   email: "thirikyawkhaing04@gmail.com",
   linkedin:
     "https://www.linkedin.com/in/thiri-kyaw-khaing-70992b380?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
   github: "https://github.com/thiri-kyaw-khaing",
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/ThiriKyawKhaing_BusinessAnalyst.pdf",
   intro:
     "Hi, I'm Thiri Kyaw Khaing. I build digital experiences that are both visually engaging and strategically designed. As a Software Engineering student specializing in Frontend Development, UI/UX Design, and Business Analysis, I combine technical expertise with user-centered thinking to create scalable and impactful solutions.",
 };
@@ -576,21 +576,21 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     role: "Mobile UI/UX",
     year: "2025",
     overview:
-      "A 12-screen mobile e-commerce app design system for GetWhatYouNeed (GWN) — from browsing categories and flash sales through product details to a complete checkout flow.",
+      "A mobile e-commerce app design for GetWhatYouNeed (GWN), from browsing and search through cart and checkout to order tracking.",
     problem:
-      "A general marketplace app spanning five very different categories needed to feel focused rather than cluttered — fast enough for someone hunting a specific product, but still able to surface flash sales and recommendations without competing for attention.",
+      "A general marketplace app spanning very different categories needed to feel focused rather than cluttered — fast enough for someone hunting a specific product, but still able to surface flash sales and recommendations without competing for attention.",
     features: [
       "Category-first home screen with quick shortcuts, a flash-sale countdown, and personalized recommendations",
-      "Search with recent searches and trending suggestions to speed up product discovery",
+      "Search results with sorting, filtering, ratings, units sold, and discounted prices",
       "Product detail screens with variant selection, seller info, and reviews",
       "A full checkout flow — delivery address, shipping method, and payment — before placing an order",
-      "Consistent 12-screen design system built in Plus Jakarta Sans",
+      "Order confirmation and delivery tracking with courier details and a status timeline",
     ],
     decisions: [
       {
-        title: "Search leads with history and trends, not a blank box",
+        title: "Result cards support comparison at a glance",
         detail:
-          "Recent searches and trending terms appear the moment the search field is tapped, so returning shoppers don't have to retype what they already searched for.",
+          "Rating, units sold, and discount appear on each card, so shoppers can compare products without opening each one.",
       },
       {
         title: "Flash sale gets a countdown, not just a badge",
@@ -604,7 +604,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       },
     ],
     walkthrough: {
-      intro: "Three screens from the 12-screen system, and the reasoning behind each one.",
+      intro: "Eight screens that follow one purchase, from browsing to delivery.",
       frame: "mobile",
       screens: [
         {
@@ -614,16 +614,46 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
             "Home leads with five category shortcuts before anything else, then a flash-sale countdown — so browsing starts with a destination, not an endless feed.",
         },
         {
-          image: "/case-studies/getwhatyouneed/02-product-detail.png",
+          image: "/case-studies/getwhatyouneed/02-categories.png",
+          alt: "GetWhatYouNeed categories screen with a side rail and Electronics subcategory tiles",
+          caption:
+            "Categories sit in a side rail with subcategory tiles beside it, so a shopper can switch from Electronics to Fashion without going back.",
+        },
+        {
+          image: "/case-studies/getwhatyouneed/03-search.png",
+          alt: "GetWhatYouNeed search results for headphones with sort chips, a filter and product cards",
+          caption:
+            "Every result card shows the rating, units sold and discounted price, with sorting and filtering one tap away.",
+        },
+        {
+          image: "/case-studies/getwhatyouneed/04-product-detail.png",
           alt: "GetWhatYouNeed product detail screen for Sony headphones with color, quantity, and seller info",
           caption:
             "Product detail keeps color, quantity, and the seller's rating on one screen, with Add to Cart and Buy Now separated so a confident buyer can skip the cart entirely.",
         },
         {
-          image: "/case-studies/getwhatyouneed/03-checkout.png",
+          image: "/case-studies/getwhatyouneed/05-cart.png",
+          alt: "GetWhatYouNeed cart with items grouped by official store, a voucher field and an order summary",
+          caption:
+            "The cart groups items by store and shows voucher, shipping and total together, so the cost is clear before checkout.",
+        },
+        {
+          image: "/case-studies/getwhatyouneed/06-checkout.png",
           alt: "GetWhatYouNeed checkout screen with delivery address, items, and shipping method options",
           caption:
             "Checkout shows delivery address, items, and shipping method on one scroll — no multi-step wizard — so the total cost is visible before the final tap.",
+        },
+        {
+          image: "/case-studies/getwhatyouneed/07-order-placed.png",
+          alt: "GetWhatYouNeed order confirmation with order number, payment status and a Track My Order button",
+          caption:
+            "Confirmation repeats the order number, payment status and estimated delivery, then makes tracking the main action.",
+        },
+        {
+          image: "/case-studies/getwhatyouneed/08-track-order.png",
+          alt: "GetWhatYouNeed order tracking screen with courier details and a delivery progress timeline",
+          caption:
+            "A step-by-step timeline shows where the parcel is, with the courier's tracking number and a call button on the same screen.",
         },
       ],
     },
@@ -835,7 +865,7 @@ export const projects: Project[] = [
     year: "2025",
     category: "uiux",
     description:
-      "A 12-screen mobile e-commerce app design system for GetWhatYouNeed — browsing across Electronics, Fashion, Home, Beauty, and Sports categories, flash sales, product details, and a complete checkout flow, built in Figma with Plus Jakarta Sans.",
+      "A mobile e-commerce app designed in Figma with Plus Jakarta Sans, covering category browsing, flash sales, search, product details, cart, checkout, and order tracking.",
     tech: ["Figma", "Mobile UI/UX", "E-Commerce", "Design System"],
     links: [
       {
@@ -915,6 +945,15 @@ export type TimelineItem = {
 };
 
 export const timeline: TimelineItem[] = [
+  {
+    period: "Sep 2026 — Present",
+    title: "Software Developer (Contract)",
+    org: "Retail technology startup",
+    description:
+      "Built the inventory module (multi-unit-of-measure) and user management module of a POS / ERP system, designing the screens in Figma and implementing them in Next.js. Worked branch-per-task with every pull request reviewed by the tech lead, and prioritised scope using MoSCoW. Repositories are private.",
+    type: "experience",
+    tags: ["Next.js", "Golang", "Figma", "POS / ERP"],
+  },
   {
     period: "Sep — Nov 2026",
     title: "UX/UI Design Intern",
